@@ -27,7 +27,7 @@ class ConsultaMedicaController extends Controller
     // Formulario para nueva consulta
     public function create()
     {
-        return view('consultas.create'); // Ya no necesitas pasar mascotas
+        return view('consultas.create');
     }
 
     // Guardar nueva consulta
@@ -43,7 +43,7 @@ class ConsultaMedicaController extends Controller
 
         $data['usuario_id'] = Auth::id();
 
-        // Crear o buscar la mascota del usuario
+        // Buscar o crear la mascota
         $mascota = Mascota::firstOrCreate(
             [
                 'usuario_id' => Auth::id(),
@@ -53,9 +53,10 @@ class ConsultaMedicaController extends Controller
 
         $data['mascota_id'] = $mascota->id;
 
-        // Guardar descripción en la columna 'observaciones'
-        $data['observaciones'] = $data['descripcion'] ?? null;
-        unset($data['descripcion'], $data['mascota_nombre']);
+        // Ahora SI usamos la columna correcta 'descripcion'
+        // (antes era 'observaciones')
+        
+        unset($data['mascota_nombre']); // No existe en la tabla
 
         ConsultaMedica::create($data);
 

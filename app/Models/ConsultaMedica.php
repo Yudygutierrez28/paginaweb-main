@@ -13,7 +13,7 @@ class ConsultaMedica extends Model
         'usuario_id',
         'mascota_id',
         'motivo',
-        'observaciones',
+        'descripcion',   // <--- ESTA ES LA CORRECTA
         'fecha',
         'hora',
     ];
